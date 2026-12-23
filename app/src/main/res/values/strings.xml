@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">TuxDesk</string>
+    <string name="nav_desktop">Desktop</string>
+    <string name="nav_terminal">Terminal</string>
+    <string name="nav_vnc">VNC</string>
+    <string name="nav_system">System</string>
+
+    <string name="desktop_title">XFCE4 Workstation</string>
+    <string name="desktop_subtitle">Android Linux Shell &amp; RFB/VNC Client</string>
+    <string name="launch_local_xfce">Launch Local XFCE4</string>
+    <string name="connect_vnc_desktop">Connect VNC Desktop</string>
+    <string name="open_terminal">Open Terminal</string>
+
+    <string name="vnc_title">VNC Viewer (RFB 3.8)</string>
+    <string name="vnc_add_host">Add Host</string>
+    <string name="vnc_connect">Connect</string>
+    <string name="vnc_disconnect">Disconnect</string>
+    <string name="vnc_probe">Test Port</string>
+    <string name="vnc_host_label">Host / IP Address</string>
+    <string name="vnc_port_label">Port (e.g. 5901)</string>
+    <string name="vnc_name_label">Profile Name</string>
+    <string name="vnc_password_label">VNC Password (optional)</string>
+
+    <string name="terminal_new_tab">New Tab</string>
+    <string name="terminal_clear">Clear</string>
+    <string name="terminal_ctrl_c">Send Ctrl+C</string>
+
+    <string name="system_title">System &amp; Setup</string>
+    <string name="copy_script">Copy Script</string>
+    <string name="script_copied">Script copied to clipboard</string>
+    <string name="settings_title">Appearance</string>
+    <string name="settings_dark_mode">Dark Workstation Theme</string>
+    <string name="settings_font_size">Terminal Font Size</string>
+    <string name="settings_trackpad_mode">VNC Trackpad Pointer</string>
+
+    <string name="cd_xfce_wallpaper">XFCE4 alpine desktop wallpaper</string>
+    <string name="cd_workstation_banner">Linux workstation technical banner</string>
+    <string name="cd_app_menu">XFCE Applications Menu</string>
+    <string name="cd_close_window">Close window</string>
+    <string name="cd_minimize_window">Minimize window</string>
+    <string name="cd_maximize_window">Maximize window</string>
+    <string name="cd_exit_fullscreen">Exit fullscreen desktop</string>
+    <string name="cd_toggle_keyboard">Toggle soft keyboard</string>
+    <string name="cd_toggle_pointer_mode">Toggle trackpad or direct touch</string>
+    <string name="cd_delete_profile">Delete profile</string>
+    <string name="cd_edit_profile">Edit profile</string>
+    <string name="cd_refresh">Refresh</string>
+    <string name="cd_new_file">New file</string>
+    <string name="cd_new_folder">New folder</string>
+    <string name="cd_save_file">Save file</string>
+    <string name="cd_back">Navigate back</string>
+</resources>

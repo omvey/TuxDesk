@@ -1,0 +1,6 @@
+{
+  "name": "TuxDesk",
+  "description": "Linux desktop workspace with interactive XFCE environment, built-in RFB/VNC viewer, and full shell terminal on Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

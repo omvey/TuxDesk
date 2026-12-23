@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -32,15 +33,19 @@ import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.BatteryStd
+import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CropSquare
 import androidx.compose.material.icons.filled.DesktopWindows
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Minimize
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Terminal
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -103,8 +108,11 @@ enum class XfceAppType(
     val accent: Color,
 ) {
     Terminal("xfce4-terminal", "Term", Icons.Default.Terminal, TuxGreen),
+    Browser("Web Browser", "Web", Icons.Default.Language, Color(0xFF38BDF8)),
     Thunar("Thunar File Manager", "Files", Icons.Default.Folder, TuxCyan),
     Mousepad("Mousepad Editor", "Edit", Icons.Default.Description, Color(0xFFF0883E)),
+    Calculator("Calculator", "Calc", Icons.Default.Calculate, Color(0xFFFBBF24)),
+    ImageViewer("Image Viewer", "Photos", Icons.Default.Image, Color(0xFFEC4899)),
     TaskManager("Task Manager", "Tasks", Icons.Default.Memory, Color(0xFFA371F7)),
     Settings("Settings & VNC", "Setup", Icons.Default.Settings, Color(0xFF58A6FF)),
 }
@@ -360,43 +368,65 @@ fun XfceDesktopWorkspace(
                 val areaHeightDp = maxHeight
                 val density = LocalDensity.current
 
-                // Desktop Icons Grid
-                Column(
+                // Desktop Icons Grid (2 neat columns)
+                Row(
                     modifier = Modifier
                         .padding(12.dp)
                         .align(Alignment.TopStart),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    DesktopIcon(
-                        label = "Terminal",
-                        icon = Icons.Default.Terminal,
-                        tint = TuxGreen,
-                        onClick = { openApp(XfceAppType.Terminal) },
-                    )
-                    DesktopIcon(
-                        label = "Thunar",
-                        icon = Icons.Default.Folder,
-                        tint = TuxCyan,
-                        onClick = { openApp(XfceAppType.Thunar) },
-                    )
-                    DesktopIcon(
-                        label = "Mousepad",
-                        icon = Icons.Default.Description,
-                        tint = Color(0xFFF0883E),
-                        onClick = { openApp(XfceAppType.Mousepad, File(envManager.desktopDir, "WELCOME.txt").absolutePath) },
-                    )
-                    DesktopIcon(
-                        label = "Task Mgr",
-                        icon = Icons.Default.Memory,
-                        tint = Color(0xFFA371F7),
-                        onClick = { openApp(XfceAppType.TaskManager) },
-                    )
-                    DesktopIcon(
-                        label = "VNC Setup",
-                        icon = Icons.Default.DesktopWindows,
-                        tint = Color(0xFF58A6FF),
-                        onClick = { openApp(XfceAppType.Settings) },
-                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        DesktopIcon(
+                            label = "Terminal",
+                            icon = Icons.Default.Terminal,
+                            tint = TuxGreen,
+                            onClick = { openApp(XfceAppType.Terminal) },
+                        )
+                        DesktopIcon(
+                            label = "Thunar",
+                            icon = Icons.Default.Folder,
+                            tint = TuxCyan,
+                            onClick = { openApp(XfceAppType.Thunar) },
+                        )
+                        DesktopIcon(
+                            label = "Mousepad",
+                            icon = Icons.Default.Description,
+                            tint = Color(0xFFF0883E),
+                            onClick = { openApp(XfceAppType.Mousepad, File(envManager.desktopDir, "WELCOME.txt").absolutePath) },
+                        )
+                        DesktopIcon(
+                            label = "Task Mgr",
+                            icon = Icons.Default.Memory,
+                            tint = Color(0xFFA371F7),
+                            onClick = { openApp(XfceAppType.TaskManager) },
+                        )
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        DesktopIcon(
+                            label = "Browser",
+                            icon = Icons.Default.Language,
+                            tint = Color(0xFF38BDF8),
+                            onClick = { openApp(XfceAppType.Browser) },
+                        )
+                        DesktopIcon(
+                            label = "Calculator",
+                            icon = Icons.Default.Calculate,
+                            tint = Color(0xFFFBBF24),
+                            onClick = { openApp(XfceAppType.Calculator) },
+                        )
+                        DesktopIcon(
+                            label = "Photos",
+                            icon = Icons.Default.Image,
+                            tint = Color(0xFFEC4899),
+                            onClick = { openApp(XfceAppType.ImageViewer) },
+                        )
+                        DesktopIcon(
+                            label = "VNC Setup",
+                            icon = Icons.Default.DesktopWindows,
+                            tint = Color(0xFF58A6FF),
+                            onClick = { openApp(XfceAppType.Settings) },
+                        )
+                    }
                 }
 
                 // Visible windows on active workspace sorted by zOrder
@@ -536,9 +566,19 @@ fun XfceDesktopWorkspace(
                                     session = shellSession,
                                     fontSizeSp = fontSizeSp,
                                 )
+                                XfceAppType.Browser -> XfceBrowserApp()
                                 XfceAppType.Thunar -> ThunarFileManagerApp(
                                     envManager = envManager,
-                                    onOpenFile = { path -> openApp(XfceAppType.Mousepad, path) },
+                                    onOpenFile = { path ->
+                                        val lower = path.lowercase(Locale.ROOT)
+                                        val isImage = lower.endsWith(".png") || lower.endsWith(".jpg") ||
+                                            lower.endsWith(".jpeg") || lower.endsWith(".webp") || lower.endsWith(".bmp")
+                                        if (isImage) {
+                                            openApp(XfceAppType.ImageViewer, path)
+                                        } else {
+                                            openApp(XfceAppType.Mousepad, path)
+                                        }
+                                    },
                                     onRunScript = { cmd ->
                                         shellSession.executeCommand(cmd)
                                         openApp(XfceAppType.Terminal)
@@ -547,6 +587,10 @@ fun XfceDesktopWorkspace(
                                 XfceAppType.Mousepad -> MousepadEditorApp(
                                     envManager = envManager,
                                     filePath = win.filePath,
+                                )
+                                XfceAppType.Calculator -> XfceCalculatorApp()
+                                XfceAppType.ImageViewer -> XfceImageViewerApp(
+                                    initialFilePath = win.filePath,
                                 )
                                 XfceAppType.TaskManager -> XfceTaskManagerApp(
                                     telemetry = telemetry,
@@ -637,11 +681,13 @@ fun XfceDesktopWorkspace(
             ) {
                 Row(
                     modifier = Modifier
+                        .padding(horizontal = 8.dp)
                         .clip(RoundedCornerShape(18.dp))
                         .background(XfceDockBg)
                         .border(0.75.dp, Color(0xFF2D3C50), RoundedCornerShape(18.dp))
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     XfceAppType.entries.forEach { app ->

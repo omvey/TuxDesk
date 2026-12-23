@@ -285,6 +285,7 @@ fun ThunarFileManagerApp(
     val bookmarks = listOf(
         "Home" to envManager.homeDir.absolutePath,
         "Desktop" to envManager.desktopDir.absolutePath,
+        "Pictures" to envManager.picturesDir.absolutePath,
         "Scripts" to envManager.scriptsDir.absolutePath,
         "Docs" to envManager.documentsDir.absolutePath,
         "/proc" to "/proc",
@@ -830,6 +831,28 @@ fun XfceSettingsApp(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text("Open VNC Viewer Connections", fontSize = 11.sp)
+            }
+            Button(
+                onClick = {
+                    val launchIntent = context.packageManager.getLaunchIntentForPackage("com.termux")
+                    if (launchIntent != null) {
+                        context.startActivity(launchIntent)
+                    } else {
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.termux_not_installed),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1F2D40), contentColor = TuxTextPrimaryDark),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("open_termux_button"),
+            ) {
+                Icon(Icons.Default.Terminal, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.open_termux), fontSize = 11.sp)
             }
         }
     }

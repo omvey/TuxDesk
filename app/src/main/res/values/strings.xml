@@ -49,4 +49,11 @@
     <string name="cd_new_folder">New folder</string>
     <string name="cd_save_file">Save file</string>
     <string name="cd_back">Navigate back</string>
+    <string name="cd_browser_back">Browser back</string>
+    <string name="cd_browser_forward">Browser forward</string>
+    <string name="cd_browser_reload">Reload page</string>
+    <string name="cd_browser_home">Browser home</string>
+    <string name="cd_rotate_image">Rotate image 90 degrees</string>
+    <string name="open_termux">Open Termux App</string>
+    <string name="termux_not_installed">Termux is not installed on this device</string>
 </resources>

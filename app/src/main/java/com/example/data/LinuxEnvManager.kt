@@ -19,12 +19,13 @@ class LinuxEnvManager(private val context: Context) {
     val homeDir: File = File(rootDir, "home/tux")
     val desktopDir: File = File(homeDir, "Desktop")
     val documentsDir: File = File(homeDir, "Documents")
+    val picturesDir: File = File(homeDir, "Pictures")
     val scriptsDir: File = File(homeDir, "scripts")
     val etcDir: File = File(rootDir, "etc")
     val tmpDir: File = File(rootDir, "tmp")
 
     fun bootstrap() {
-        listOf(homeDir, desktopDir, documentsDir, scriptsDir, etcDir, tmpDir).forEach {
+        listOf(homeDir, desktopDir, documentsDir, picturesDir, scriptsDir, etcDir, tmpDir).forEach {
             if (!it.exists()) it.mkdirs()
         }
 
